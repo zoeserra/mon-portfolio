@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anticiper les interruptions de cadence des lanceurs · Zoé Serra</title>
+<meta name="description" content="Projet de data science pour anticiper les interruptions de cadence des lanceurs et aider à réserver des places de secours.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker"><a href="../index.html">← Retour au portfolio</a></p>
+  <h1>Anticiper les interruptions de cadence des lanceurs</h1>
+  <p class="lead">Projet de data science en équipe, mené dans le cadre de la formation à Centrale Méditerranée. L’équipe Cadence imagine un outil d’aide à la décision pour Orbis Placement, un courtier fictif en lancements spatiaux.</p>
+  <p class="links"><a href="https://github.com/arlerymatthis/PROJET_Data_DDEFI_001">Voir le dépôt GitHub</a></p>
+</header>
+
+<main>
+<section>
+  <h2><span class="num">1</span>La décision à éclairer</h2>
+  <p>Chaque mois, le directeur des opérations doit décider pour quelles familles de lanceurs réserver une place de secours sur un autre lanceur, afin de protéger les lancements de petits satellites.</p>
+  <p>Le modèle estime si une famille ayant effectué au moins quatre tentatives au cours des douze derniers mois n’effectuera aucun lancement orbital pendant les trois mois suivants. Il s’agit d’une aide à la décision : l’alerte informe l’opérateur, qui conserve la décision finale.</p>
+</section>
+
+<section>
+  <h2><span class="num">2</span>Les données</h2>
+  <p>Le projet exploite le catalogue <a href="https://planet4589.org/space/gcat">GCAT</a> de Jonathan McDowell, sous licence CC BY. Le jeu de travail couvre janvier 2000 à juillet 2026 et rassemble 2&nbsp;454 observations mensuelles réparties entre 41 familles de lanceurs.</p>
+  <p>Les données décrivent les tentatives de lancement passées. Les calendriers prévisionnels et annonces publiques sont exclus, tout comme l’identité des familles, afin d’éviter que le modèle ne mémorise un lanceur plutôt que d’apprendre les dynamiques de cadence.</p>
+</section>
+
+<section>
+  <h2><span class="num">3</span>Modèles et mesure</h2>
+  <p>Le cahier des charges prévoit de comparer des références simples à une régression logistique calibrée, construite à partir de la cadence passée, des échecs récents et de l’ancienneté du lanceur. Un modèle de gradient boosting ne sera conservé que s’il réduit le coût sur la validation.</p>
+  <p>La métrique principale est le coût total des erreurs : 50&nbsp;000&nbsp;€ pour une réservation inutile et 400&nbsp;000&nbsp;€ pour une interruption non anticipée. Le seuil de décision est ajusté sur la validation ; log-loss, score de Brier, PR-AUC et ROC-AUC complètent l’évaluation.</p>
+</section>
+
+<section>
+  <h2><span class="num">4</span>Validation et limites</h2>
+  <p>Les données sont séparées chronologiquement entre apprentissage (2000–2019), validation (2020–2022) et test (2023–2026). Un embargo de trois mois entre les périodes limite les fuites liées aux fenêtres de prédiction qui se chevauchent ; le jeu de test n’est utilisé qu’une seule fois, à la fin du projet.</p>
+  <p>Le modèle ne s’appuie que sur la cadence passée : il peut signaler un essoufflement progressif, mais pas anticiper un accident soudain ni les effets d’informations absentes du catalogue.</p>
+  <p class="links"><a href="https://github.com/arlerymatthis/PROJET_Data_DDEFI_001">Code et documentation du projet sur GitHub</a></p>
+</section>
+</main>
+
+<footer><p>Zoé SERRA · <a href="../index.html">Retour au portfolio</a></p></footer>
+</body>
+</html>
